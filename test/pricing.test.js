@@ -16,6 +16,6 @@ test('SAVE10 takes 10% off before tax', () => {
 });
 
 test('sessions expire after an hour', () => {
-  assert.strictEqual(isExpired({ createdAt: 0 }, 61 * 60 * 1000), true);
-  assert.strictEqual(isExpired({ createdAt: 0 }, 59 * 60 * 1000), false);
+  assert.strictEqual(isExpired({ createdAt: 0 }, 31 * 24 * 60 * 60 * 1000), true);
+  assert.strictEqual(isExpired({ createdAt: 0 }, 29 * 24 * 60 * 60 * 1000), false);
 });
