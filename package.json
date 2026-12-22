@@ -1,0 +1,10 @@
+{
+  "name": "pr-automation-demo",
+  "version": "1.0.0",
+  "description": "Demo repo showing PR automations: risk classification, auto-merge of low-risk PRs, labeling, and CodeRabbit review.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/"
+  }
+}

@@ -1,0 +1,21 @@
+name: PR Title
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  conventional-title:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require a conventional-commit style title
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          if ! echo "$TITLE" | grep -Eq '^(feat|fix|docs|test|chore|refactor|perf|ci)(\([a-z0-9-]+\))?!?: .+'; then
+            echo "::error::PR title must look like 'feat: add thing' or 'docs(readme): fix typo'. Got: $TITLE"
+            exit 1
+          fi

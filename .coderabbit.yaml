@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-US
+reviews:
+  profile: assertive
+  high_level_summary: true
+  poem: false
+  review_status: true
+  auto_review:
+    enabled: true
+    drafts: false
+  path_instructions:
+    - path: "src/auth/**"
+      instructions: >
+        Security-critical. Flag anything that weakens session handling, extends
+        lifetimes without justification, skips expiry/validation checks, or
+        logs secrets. Treat any change here as high risk.
+    - path: "src/pricing.js"
+      instructions: >
+        Money math. Check rounding, off-by-one thresholds, and that every
+        discount path has a test.
+    - path: "test/**"
+      instructions: >
+        Prefer tests that assert behaviour. Flag tests that cannot fail.
+    - path: ".github/**"
+      instructions: >
+        CI and automation. Flag untrusted input interpolated into shell steps,
+        overly broad token permissions, and pull_request_target workflows that
+        check out PR code.

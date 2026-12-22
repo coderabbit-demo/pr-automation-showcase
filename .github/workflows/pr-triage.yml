@@ -1,0 +1,30 @@
+name: PR Triage
+
+# pull_request_target runs the workflow from the BASE branch with a write token.
+# That is safe here because we never check out or execute code from the PR:
+# we only read the list of changed files through the API.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
+
+permissions:
+  contents: write        # merge
+  pull-requests: write   # labels, comments, auto-merge
+  issues: write          # labels + comments
+
+concurrency:
+  group: pr-triage-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4        # base branch only
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Classify, label, comment, auto-merge if low risk
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: scripts/triage.sh "${{ github.event.pull_request.number }}"
