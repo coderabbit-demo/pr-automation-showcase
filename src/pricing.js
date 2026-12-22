@@ -11,9 +11,16 @@ function discount(total, code) {
   return total;
 }
 
+// Orders of 10 or more items get 5% off.
+function bulkDiscount(items, amount) {
+  const count = items.reduce((n, i) => n + i.qty, 0);
+  if (count > 10) return amount * 0.95;
+  return amount;
+}
+
 function total(items, code) {
-  const discounted = discount(subtotal(items), code);
+  const discounted = bulkDiscount(items, discount(subtotal(items), code));
   return Math.round(discounted * (1 + TAX_RATE) * 100) / 100;
 }
 
-module.exports = { subtotal, discount, total, TAX_RATE };
+module.exports = { subtotal, discount, bulkDiscount, total, TAX_RATE };

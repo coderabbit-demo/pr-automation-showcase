@@ -19,3 +19,7 @@ test('sessions expire after an hour', () => {
   assert.strictEqual(isExpired({ createdAt: 0 }, 61 * 60 * 1000), true);
   assert.strictEqual(isExpired({ createdAt: 0 }, 59 * 60 * 1000), false);
 });
+
+test('bulk orders get 5% off', () => {
+  assert.strictEqual(total([{ price: 10, qty: 20 }]), 205.2);
+});
